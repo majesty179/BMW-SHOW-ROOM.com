@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW — Ultimate Driving Experience</title>
+  <meta name="description" content="Premium BMW landing page with hero, models, technology features, and test drive CTA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23000'/><circle cx='50' cy='50' r='43' fill='%23fff'/><circle cx='50' cy='50' r='28' fill='%23000'/><path d='M50 22 A28 28 0 0 1 78 50 H50Z' fill='%23009BFF'/><path d='M22 50 A28 28 0 0 1 50 22 V50Z' fill='%23009BFF'/></svg>">
+  <style>
+    :root{
+      --bg:#0B0E14; /* deep charcoal */
+      --panel:#0F131B; /* slightly lighter */
+      --muted:#A5AAB5;
+      --text:#E9EDF5;
+      --accent:#00A3FF; /* BMW-esque blue */
+      --accent-2:#1EC2FF;
+      --ring: 0 0 0 2px var(--accent);
+      --radius: 18px;
+      --shadow: 0 20px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+      --glass: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: radial-gradient(1200px 600px at 80% -10%, rgba(0,163,255,.2), transparent), var(--bg);
+      color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.5; overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    /* ====== NAVBAR ====== */
+    .nav ul{
+    list-style-type: none;
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+    border-radius: 10px;
+    width: auto;
+}
+.nav a{
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    text-align: center;
+} 
+.nav a:hover{
+    background-color: grey;
+  text-shadow: 0 0 50px #0ff;
+}
+.nav li{
+    float: left;
+    /*height: 100px;*/
+    width: auto;
+}
+/*MOWING COLORS BUTTON*/
+/* Basic page and navbar setup */
+.nav {
+    background-color: black;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.nav li {
+    float: left;
+    margin: 0 15px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Base button styling */
+.nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    display: block;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    position: relative;
+    background-color: #1a1a1a;
+    overflow: hidden;
+    box-shadow: 0 0 5px rgba(0, 247, 255, 0.3);
+}
+
+/* Moving color border effect with blurry pseudo-element */
+.nav a::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 200%;
+    height: calc(100% + 10px);
+    z-index: -1;
+    border-radius: 5px;
+    background: linear-gradient(
+        to right,
+            #ff007f, #00f7ff, #00ff7f, #ffff00, #ff007f
+    );
+    background-size: 50% 100%;
+    background-position: 0 0;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    filter: blur(8px); /* Apply the blur effect to the pseudo-element */
+}
+
+/* On hover, reveal and animate the pseudo-element */
+.nav a:hover {
+    color: #000;
+    background-color: transparent;
+    box-shadow: 0 0 10px #00f7ff, 0 0 30px #00f7ff;
+}
+
+.nav a:hover::before {
+    animation: move-border 2s linear infinite;
+    opacity: 1;
+}
+
+/* Define the border movement animation */
+@keyframes move-border {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/*MOVING COLORS BUTTON END*/
+    .nav{
+      position:fixed; inset:0 0 auto 0; height:76px; z-index:50;
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      padding:0 28px; transition: .35s ease; backdrop-filter:saturate(140%) blur(14px);
+      background:rgba(10,13,20,.35); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav.scrolled{ background: rgba(10,13,20,.8); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .brand{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.08em; }
+    .brand-logo{ width:42px; height:42px; border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.4); }
+    .brand strong{ font-family: Montserrat, Inter, sans-serif; font-size: 1.05rem; text-transform: uppercase; }
+
+    .nav-links{ display:flex; align-items:center; gap:20px; }
+    .nav-links a{ opacity:.9; font-weight:600; padding:10px 14px; border-radius:999px; transition:.2s; }
+    .nav-links a:hover{ background:rgba(255,255,255,.06); opacity:1 }
+    .cta{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#001018; font-weight:800; padding:10px 18px; border-radius:999px; box-shadow: 0 10px 30px rgba(0,163,255,.35); text-transform:uppercase; letter-spacing:.06em; }
+    .burger{ display:none; width:42px; height:42px; place-items:center; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);} 
+    .burger span{ width:20px; height:2px; background:#fff; display:block; box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff; }
+
+    @media (max-width: 960px){
+      .nav-links{ display:none }
+      .burger{ display:grid }
+      .mobile{ position:fixed; inset:76px 0 0 0; background:rgba(8,11,18,.98); padding:24px; display:none; flex-direction:column; gap:12px; z-index:40; }
+      .mobile a{ display:block; padding:14px 16px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); }
+      .mobile.show{ display:flex }
+    }
+
+    /* ====== HERO ====== */
+    .hero{ position:relative; min-height: 92vh; display:grid; place-items:center; padding: 120px 24px 80px; }
+    .hero-bg{
+      position:absolute; inset:0; z-index:-1; overflow:hidden;
+      background: url('https://images.unsplash.com/photo-1606661415512-3e0bd3d8f34f?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+    }
+    .hero-overlay{ position:absolute; inset:0; background: radial-gradient(900px 500px at 60% 40%, rgba(0,163,255,.28), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.85)); z-index:-1; }
+    .hero-inner{ max-width: 1200px; width:100%; display:grid; grid-template-columns: 1.2fr .8fr; gap:36px; align-items:center; }
+    .eyebrow{ color: var(--accent-2); font-weight:800; letter-spacing:.15em; text-transform:uppercase; font-size:.85rem; }
+    .title{ font-family: Montserrat, Inter, sans-serif; font-size: clamp(2rem, 4.5vw, 4.2rem); line-height:1.05; margin:.35em 0; font-weight: 800; text-shadow: 0 10px 40px rgba(0,163,255,.25); }
+    .subtitle{ color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem) }
+    .hero-actions{ margin-top:24px; display:flex; gap:14px; flex-wrap:wrap }
+    .btn{ display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,.12); padding:12px 18px; border-radius:14px; font-weight:700; background:var(--glass); box-shadow: var(--shadow); }
+    .btn.primary{ border:none; background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#001018; box-shadow: 0 20px 40px rgba(0,163,255,.35); }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius); padding:18px; box-shadow:var(--shadow);
+    }
+    .specs{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:10px }
+    .spec{ background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius: 14px; padding:14px }
+    .spec h4{ margin:0; font-size:.9rem; color:var(--muted) }
+    .spec p{ margin:4px 0 0; font-size:1.1rem; font-weight:800 }
+
+    /* ====== MODELS STRIP ====== */
+    .section{ padding: 72px 24px }
+    .container{ max-width: 1200px; margin: 0 auto }
+    .section h2{ font-family: Montserrat, Inter, sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); margin:0 0 16px }
+    .section p.lead{ color: var(--muted); margin: 0 0 24px }
+
+    .models{
+      display:grid; gap:18px; grid-auto-flow: column; grid-auto-columns: calc(32% - 8px);
+      overflow-x:auto; padding-bottom:4px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling: touch;
+    }
+    .models::-webkit-scrollbar{ height:8px }
+    .models::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.15); border-radius:999px }
+    .card{ scroll-snap-align: start; border-radius: 20px; overflow:hidden; background: #0c111a; border:1px solid rgba(255,255,255,.08); position:relative; }
+    .card img{ height: 240px; width:100%; object-fit:cover }
+    .badge{ position:absolute; top:12px; left:12px; padding:8px 10px; border-radius:999px; background: rgba(0,163,255,.18); border:1px solid rgba(0,163,255,.5); color:#BCEAFF; font-weight:800; font-size:.78rem; letter-spacing:.06em; }
+    .card-body{ padding:16px }
+    .card h3{ margin:0 0 8px; font-size:1.2rem }
+    .card .meta{ color:var(--muted); font-size:.92rem }
+
+    @media (max-width: 1000px){ .models{ grid-auto-columns: 60% } }
+    @media (max-width: 700px){ .models{ grid-auto-columns: 85% } }
+
+    /* ====== HIGHLIGHTS ====== */
+    .highlights{ display:grid; grid-template-columns: repeat(3,1fr); gap:22px }
+    .highlight{ background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: 18px; padding:20px; box-shadow: var(--shadow); }
+    .highlight h3{ margin:0 0 8px; font-size:1.1rem }
+    .highlight p{ margin:0; color:var(--muted) }
+    @media (max-width: 900px){ .highlights{ grid-template-columns:1fr } }
+
+    /* ====== GALLERY STRIPE ====== */
+    .gallery{ display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; }
+    .gallery img{ border-radius:14px; height:160px; width:100%; object-fit:cover; filter: saturate(1.05) contrast(1.05); }
+    @media (max-width: 900px){ .gallery{ grid-template-columns: repeat(2,1fr) } }
+
+    /* ====== CTA / FORM ====== */
+    .cta-wrap{ display:grid; grid-template-columns: 1.2fr .8fr; gap:24px; align-items:center }
+    .panel{ background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:20px; box-shadow:var(--shadow); }
+    .form{ display:grid; gap:12px }
+    .input{ width:100%; padding:14px 16px; border-radius:12px; background:#0C111A; border:1px solid rgba(255,255,255,.11); color:var(--text); outline:none }
+    .input:focus{ box-shadow: var(--ring) }
+    .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    @media (max-width: 900px){ .cta-wrap{ grid-template-columns:1fr } .grid2{ grid-template-columns:1fr } }
+
+    /* ====== FOOTER ====== */
+    footer{ padding: 36px 24px 60px; color: var(--muted); border-top:1px solid rgba(255,255,255,.06); background: radial-gradient(900px 400px at 15% -10%, rgba(0,163,255,.18), transparent), rgba(0,0,0,.25) }
+    .foot{ max-width:1200px; margin:0 auto; display:grid; grid-template-columns: 1fr 1fr; align-items:center }
+    .social{ display:flex; gap:12px }
+    .circle{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08) }
+    .tiny{ font-size:.85rem }
+  </style>
+</head>
+<body>
+  <!-- ====== NAV ====== -->
+  <nav class="nav" id="nav">
+    <a href="#" class="brand" aria-label="BMW Home">
+      <img class="brand-logo" alt="BMW roundel" src="img/bmw logo.jpg"/>
+      <p style="font-family: 'Times New Roman', Times, serif;"><strong><i>BMW</i></strong></p>
+    </a>
+    <div class="nav-links">
+      <a href="#models">Models</a>
+      <a href="#tech">Technology</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+  </nav>
+  <div class="mobile" id="mobile">
+    <a href="#models">Models</a>
+    <a href="#tech">Technology</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#test-drive">Book Test Drive</a>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <header class="hero" role="banner">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">THE ULTIMATE DRIVING MACHINE</div>
+        <h1 class="title">Precision. Power. Pure Emotion.</h1>
+        <p class="subtitle">Experience next‑level dynamics with lightweight engineering, intelligent xDrive, and electrified performance across the BMW lineup.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#models">Explore Models</a>
+          <a class="btn" href="#tech">See the Technology</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Featured specifications">
+        <img src="img/bmw side pic in blue.webp" alt="BMW performance side profile in blue" style="border-radius:14px; height:220px; width:100%; object-fit:cover">
+        <div class="specs">
+          <div class="spec"><h4>0–100 km/h</h4><p>3.2 s</p></div>
+          <div class="spec"><h4>Max Output</h4><p>460 kW</p></div>
+          <div class="spec"><h4>Range (EV)</h4><p>520 km</p></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ====== MODELS ====== -->
+  <section class="section" id="models" aria-labelledby="models-heading">
+    <div class="container">
+      <h2 id="models-heading">Featured Models</h2>
+      <p class="lead">From iconic M performance to fully electric i models, choose your drive.</p>
+      <div class="models">
+        <article class="card">
+          <span class="badge">NEW</span>
+          <img src="img/bmw m4 in a tunnle.png" alt="BMW M4 in a tunnel">
+          <div class="card-body">
+            <h3>M4 Competition</h3>
+            <div class="meta">510 hp • RWD/AWD • 8‑speed</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/m5 on mountain road at dusk.png" alt="BMW M5 on mountain road at dusk">
+          <div class="card-body">
+            <h3>M5</h3>
+            <div class="meta">V8 Hybrid • xDrive • Adaptive M</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/bmw i4 electric in city.png" alt="BMW i4 electric in city">
+          <div class="card-body">
+            <h3>i4 M50</h3>
+            <div class="meta">Electric • 400+ kW • 520 km range</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/bmw x6 suv dark studio.png" alt="BMW X6 SUV dark studio">
+          <div class="card-body">
+            <h3>X6</h3>
+            <div class="meta">Luxury SAV • Panoramic • xDrive</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/7 series interior light.png" alt="BMW 7 Series interior lighting">
+          <div class="card-body">
+            <h3>7 Series</h3>
+            <div class="meta">Executive • Lounge • Driving Assistant</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HIGHLIGHTS ====== -->
+  <section class="section" id="tech" aria-labelledby="tech-heading">
+    <div class="container">
+      <h2 id="tech-heading">Technology Highlights</h2>
+      <div class="highlights">
+        <div class="highlight">
+          <h3>BMW Curved Display</h3>
+          <p>Panoramic display with iDrive, live widgets, and over‑the‑air updates for a seamless digital cockpit.</p>
+        </div>
+        <div class="highlight">
+          <h3>Intelligent xDrive</h3>
+          <p>Instant torque distribution for sharp handling and maximum traction in all conditions.</p>
+        </div>
+        <div class="highlight">
+          <h3>Efficient Dynamics</h3>
+          <p>Lightweight materials and aerodynamics deliver performance with remarkable efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GALLERY ====== -->
+  <section class="section" id="gallery" aria-labelledby="gallery-heading">
+    <div class="container">
+      <h2 id="gallery-heading">Gallery</h2>
+      <p class="lead">Design that looks fast—standing still.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1617450365223-2c93b69fabf1?q=80&w=1600&auto=format&fit=crop" alt="BMW front grill close-up"/>
+        <img src="https://images.unsplash.com/photo-1619753960428-cbb2a2b3a0b4?q=80&w=1600&auto=format&fit=crop" alt="BMW interior ambient lighting"/>
+        <img src="https://images.unsplash.com/photo-1611611161906-395d9e6a9e2e?q=80&w=1600&auto=format&fit=crop" alt="BMW exhaust detail"/>
+        <img src="https://images.unsplash.com/photo-1551274043-09a336b0cc00?q=80&w=1600&auto=format&fit=crop" alt="BMW wheel and brake"/>
+        <img src="https://images.unsplash.com/photo-1606661413000-9be24b38ca08?q=80&w=1600&auto=format&fit=crop" alt="BMW in rain night city"/>
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1600&auto=format&fit=crop" alt="BMW mountain pass drive"/>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
